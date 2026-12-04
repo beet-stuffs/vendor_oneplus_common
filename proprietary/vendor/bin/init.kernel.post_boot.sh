@@ -1,45 +1,47 @@
 #=============================================================================
-# Copyright (c) 2020-2021 Qualcomm Technologies, Inc.
+# Copyright (c) 2020-2023 Qualcomm Technologies, Inc.
 # All Rights Reserved.
 # Confidential and Proprietary - Qualcomm Technologies, Inc.
 #
-# Copyright (c) 2012-2013, 2016-2020, The Linux Foundation. All rights reserved.
+# Copyright (c) 2009-2012, 2014-2019, The Linux Foundation. All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are
-# met:
+# modification, are permitted provided that the following conditions are met:
 #     * Redistributions of source code must retain the above copyright
 #       notice, this list of conditions and the following disclaimer.
-#     * Redistributions in binary form must reproduce the above
-#       copyright notice, this list of conditions and the following
-#       disclaimer in the documentation and/or other materials provided
-#       with the distribution.
-#     * Neither the name of The Linux Foundation nor the names of its
-#       contributors may be used to endorse or promote products derived
-#       from this software without specific prior written permission.
+#     * Redistributions in binary form must reproduce the above copyright
+#       notice, this list of conditions and the following disclaimer in the
+#       documentation and/or other materials provided with the distribution.
+#     * Neither the name of The Linux Foundation nor
+#       the names of its contributors may be used to endorse or promote
+#       products derived from this software without specific prior written
+#       permission.
 #
-# THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
-# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
-# ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
-# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
-# BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
-# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
-# OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
-# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+# NON-INFRINGEMENT ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+# CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+# EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #=============================================================================
 
 function configure_zram_parameters() {
-	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-	MemTotal=${MemTotalStr:16:8}
+    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+    MemTotal=${MemTotalStr:16:8}
 
-	# Zram disk - 75% for < 2GB devices .
-	# For >2GB devices, size = 50% of RAM size. Limit the size to 4GB.
+    low_ram=`getprop ro.config.low_ram`
 
-	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
-	diskSizeUnit=M
+    # Zram disk - 75% for Go and < 2GB devices .
+    # For >2GB Non-Go devices, size = 50% of RAM size. Limit the size to 4GB.
+    # And enable lz4 zram compression for Go targets.
+
+    let RamSizeGB="( $MemTotal / 1048576 ) + 1"
+    diskSizeUnit=M
 	if [ $RamSizeGB -le 2 ]; then
 		let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
 	else
@@ -49,6 +51,10 @@ function configure_zram_parameters() {
 	# use MB avoid 32 bit overflow
 	if [ $zRamSizeMB -gt 4096 ]; then
 		let zRamSizeMB=4096
+	fi
+
+	if [ "$low_ram" == "true" ]; then
+		echo lz4 > /sys/block/zram0/comp_algorithm
 	fi
 
 	if [ -f /sys/block/zram0/disksize ]; then
@@ -71,34 +77,14 @@ function configure_zram_parameters() {
 	fi
 }
 
-#/*Add swappiness tunning parameters*/
-function oplus_configure_tunning_swappiness() {
-    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-    MemTotal=${MemTotalStr:16:8}
-
-    if [ $MemTotal -le 6291456 ]; then
-        echo 0 > /proc/sys/vm/swappiness_threshold1_size
-        echo 0 > /proc/sys/vm/swappiness_threshold1_size
-        echo 0 > /proc/sys/vm/vm_swappiness_threshold2
-        echo 0 > /proc/sys/vm/swappiness_threshold2_size
-    elif [ $MemTotal -le 8388608 ]; then
-        echo 100 > /proc/sys/vm/vm_swappiness_threshold1
-        echo 2000 > /proc/sys/vm/swappiness_threshold1_size
-        echo 120 > /proc/sys/vm/vm_swappiness_threshold2
-        echo 1500 > /proc/sys/vm/swappiness_threshold2_size
-    elif [ $MemTotal -le 12582912 ]; then
-        echo 120 > /proc/sys/vm/vm_swappiness_threshold1
-        echo 4096 > /proc/sys/vm/swappiness_threshold1_size
-        echo 140 > /proc/sys/vm/vm_swappiness_threshold2
-        echo 2048 > /proc/sys/vm/swappiness_threshold2_size
-    fi
-}
-
 #ifdef OPLUS_FEATURE_ZRAM_OPT
 function oplus_configure_zram_parameters() {
     MemTotalStr=`cat /proc/meminfo | grep MemTotal`
     MemTotal=${MemTotalStr:16:8}
 
+    echo lz4 > /sys/block/zram0/comp_algorithm
+    echo 160 > /sys/module/zram_opt/parameters/vm_swappiness
+    echo 60 > /sys/module/zram_opt/parameters/direct_vm_swappiness
     echo 0 > /proc/sys/vm/page-cluster
 
     if [ -f /sys/block/zram0/disksize ]; then
@@ -108,46 +94,26 @@ function oplus_configure_zram_parameters() {
 
         if [ $MemTotal -le 524288 ]; then
             #config 384MB zramsize with ramsize 512MB
-	    echo zstd > /sys/block/zram0/comp_algorithm
-	    echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	    echo 0 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 402653184 > /sys/block/zram0/disksize
+            echo 402653184 > /sys/block/zram0/disksize
         elif [ $MemTotal -le 1048576 ]; then
             #config 768MB zramsize with ramsize 1GB
-	    echo zstd > /sys/block/zram0/comp_algorithm
-	    echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	    echo 0 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 805306368 > /sys/block/zram0/disksize
+            echo 805306368 > /sys/block/zram0/disksize
         elif [ $MemTotal -le 2097152 ]; then
             #config 1GB+256MB zramsize with ramsize 2GB
-	    echo zstd > /sys/block/zram0/comp_algorithm
-	    echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	    echo 0 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 1342177280 > /sys/block/zram0/disksize
+            echo lz4 > /sys/block/zram0/comp_algorithm
+            echo 1342177280 > /sys/block/zram0/disksize
         elif [ $MemTotal -le 3145728 ]; then
             #config 1GB+512MB zramsize with ramsize 3GB
-    	    echo zstd > /sys/block/zram0/comp_algorithm
-    	    echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	    echo 0 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 1610612736 > /sys/block/zram0/disksize
+            echo 1610612736 > /sys/block/zram0/disksize
         elif [ $MemTotal -le 4194304 ]; then
             #config 2GB+512MB zramsize with ramsize 4GB
-	    echo zstd > /sys/block/zram0/comp_algorithm
-	    echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	    echo 0 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 2684354560 > /sys/block/zram0/disksize
+            echo 2684354560 > /sys/block/zram0/disksize
         elif [ $MemTotal -le 6291456 ]; then
             #config 3GB zramsize with ramsize 6GB
-            echo lz4 > /sys/block/zram0/comp_algorithm
-            echo 160 > /sys/module/zram_opt/parameters/vm_swappiness
-            echo 60 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 3221225472 > /sys/block/zram0/disksize
+            echo 3221225472 > /sys/block/zram0/disksize
         else
             #config 4GB zramsize with ramsize >=8GB
-            echo lz4 > /sys/block/zram0/comp_algorithm
-            echo 160 > /sys/module/zram_opt/parameters/vm_swappiness
-            echo 60 > /sys/module/zram_opt/parameters/direct_vm_swappiness
-	    echo 4294967296 > /sys/block/zram0/disksize
+            echo 4294967296 > /sys/block/zram0/disksize
         fi
         mkswap /dev/block/zram0
         swapon /dev/block/zram0 -p 32758
@@ -155,45 +121,104 @@ function oplus_configure_zram_parameters() {
 }
 
 function oplus_configure_hybridswap() {
-	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-	MemTotal=${MemTotalStr:16:8}
+	kernel_version=`uname -r`
 
-	if [ $MemTotal -le 524288 ]; then
-		echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	elif [ $MemTotal -le 1048576 ]; then
-		echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	elif [ $MemTotal -le 2097152 ]; then
-		echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	elif [ $MemTotal -le 3145728 ]; then
-		echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	elif [ $MemTotal -le 4194304 ]; then
-		echo 180 > /sys/module/zram_opt/parameters/vm_swappiness
-	elif [ $MemTotal -le 6291456 ]; then
-		echo 160 > /sys/module/zram_opt/parameters/vm_swappiness
+	if [[ "$kernel_version" == "6.1"* ]]; then
+		echo 160 > /sys/module/oplus_bsp_zram_opt/parameters/vm_swappiness
 	else
 		echo 160 > /sys/module/zram_opt/parameters/vm_swappiness
 	fi
+
 	echo 0 > /proc/sys/vm/page-cluster
 
 	# FIXME: set system memcg pata in init.kernel.post_boot-lahaina.sh temporary
 	echo 500 > /dev/memcg/system/memory.app_score
 	echo systemserver > /dev/memcg/system/memory.name
 }
+
+#/*Add swappiness tunning parameters*/
+function oplus_configure_tuning_swappiness() {
+	local MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+	local MemTotal=${MemTotalStr:16:8}
+	local para_path=/proc/sys/vm
+	local kernel_version=`uname -r`
+
+	if [[ "$kernel_version" == "6.1"* ]]; then
+		para_path=/sys/module/oplus_bsp_zram_opt/parameters
+	fi
+
+	if [ $MemTotal -le 6291456 ]; then
+		echo 0 > $para_path/vm_swappiness_threshold1
+		echo 0 > $para_path/swappiness_threshold1_size
+		echo 0 > $para_path/vm_swappiness_threshold2
+		echo 0 > $para_path/swappiness_threshold2_size
+	elif [ $MemTotal -le 8388608 ]; then
+		echo 70  > $para_path/vm_swappiness_threshold1
+		echo 2000 > $para_path/swappiness_threshold1_size
+		echo 90  > $para_path/vm_swappiness_threshold2
+		echo 1500 > $para_path/swappiness_threshold2_size
+	else
+		echo 70  > $para_path/vm_swappiness_threshold1
+		echo 4096 > $para_path/swappiness_threshold1_size
+		echo 90  > $para_path/vm_swappiness_threshold2
+		echo 2048 > $para_path/swappiness_threshold2_size
+	fi
+}
 #endif /*OPLUS_FEATURE_ZRAM_OPT*/
+
+verify_pasr_support()
+{
+	ddr_type=`od -An -tx /proc/device-tree/memory/ddr_device_type`
+	ddr_type5="08"
+
+	if [ -d /sys/kernel/mem-offline ]; then
+		#only LPDDR5 supports PAAR
+		if [ ${ddr_type:4:2} != $ddr_type5 ]; then
+			setprop vendor.pasr.activemode.enabled false
+		fi
+
+		setprop vendor.pasr.enabled true
+	fi
+}
 
 function configure_read_ahead_kb_values() {
 	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
 	MemTotal=${MemTotalStr:16:8}
 
-	dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e mmc)
+	dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e mmc -e sd)
+	# dmpts holds below read_ahead_kb nodes if exists:
+	# /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
+	# /sys/block/sda/queue/read_ahead_kb to
+	# /sys/block/sdh/queue/read_ahead_kb
 
-	# Set 128 for <= 4GB &
-	# set 512 for >= 6GB targets.
-	if [ $MemTotal -le 4194304 ]; then
-		ra_kb=128
+	# Set 128 for <= 4GB but <=8GB for 23881 &
+	# set 512 for > 4GB targets but >8GB for 23881.
+	prjname=`getprop ro.boot.prjname`
+	if [ -n "$prjname" ]; then
+		case $prjname in
+		"23881")
+			if [ $MemTotal -le 8388608 ]; then
+				ra_kb=128
+			else
+				ra_kb=512
+			fi
+			;;
+		*)
+			if [ $MemTotal -le 4194304 ]; then
+				ra_kb=128
+			else
+				ra_kb=512
+			fi
+			;;
+		esac
 	else
-		ra_kb=512
+		if [ $MemTotal -le 4194304 ]; then
+			ra_kb=128
+		else
+			ra_kb=512
+		fi
 	fi
+
 	if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
 		echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
 	fi
@@ -201,46 +226,42 @@ function configure_read_ahead_kb_values() {
 		echo $ra_kb > /sys/block/mmcblk0rpmb/bdi/read_ahead_kb
 	fi
 	for dm in $dmpts; do
-		echo $ra_kb > $dm
+		dm_dev=`echo $dm |cut -d/ -f4`
+		if [ "$dm_dev" = "" ]; then
+			is_erofs=""
+		else
+			is_erofs=`mount |grep erofs |grep "${dm_dev} "`
+		fi
+		if [ "$is_erofs" = "" ]; then
+			echo $ra_kb > $dm
+		else
+			echo 128 > $dm
+		fi
 	done
-}
-
-#/*Add swappiness tunning parameters*/
-function oplus_configure_tunning_swappiness() {
-	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-	MemTotal=${MemTotalStr:16:8}
-
-	if [ $MemTotal -le 6291456 ]; then
-		echo 0 > /proc/sys/vm/swappiness_threshold1_size
-		echo 0 > /proc/sys/vm/swappiness_threshold1_size
-		echo 0 > /proc/sys/vm/vm_swappiness_threshold2
-		echo 0 > /proc/sys/vm/swappiness_threshold2_size
-	elif [ $MemTotal -le 8388608 ]; then
-		echo 100 > /proc/sys/vm/vm_swappiness_threshold1
-		echo 2000 > /proc/sys/vm/swappiness_threshold1_size
-		echo 120 > /proc/sys/vm/vm_swappiness_threshold2
-		echo 1500 > /proc/sys/vm/swappiness_threshold2_size
-	else
-		echo 100 > /proc/sys/vm/vm_swappiness_threshold1
-		echo 4096 > /proc/sys/vm/swappiness_threshold1_size
-		echo 120 > /proc/sys/vm/vm_swappiness_threshold2
-		echo 2048 > /proc/sys/vm/swappiness_threshold2_size
-	fi
 }
 
 function configure_memory_parameters() {
 	# Set Memory parameters.
-	oplus_configure_tunning_swappiness
+	#
+	# Set per_process_reclaim tuning parameters
+	# All targets will use vmpressure range 50-70,
+	# All targets will use 512 pages swap size.
+	#
+	# Set Low memory killer minfree parameters
+	# 32 bit Non-Go, all memory configurations will use 15K series
+	# 32 bit Go, all memory configurations will use uLMK + Memcg
+	# 64 bit will use Google default LMK series.
+	#
+	# Set ALMK parameters (usually above the highest minfree values)
+	# vmpressure_file_min threshold is always set slightly higher
+	# than LMK minfree's last bin value for all targets. It is calculated
+	# as vmpressure_file_min = (last bin - second last bin ) + last bin
+	#
+	# Set allocstall_threshold to 0 for all targets.
+	#
 
-	# Set swappiness to 100 for all targets
-	echo 100 > /proc/sys/vm/swappiness
-
-	# Disable wsf for all targets beacause we are using efk.
-	# wsf Range : 1..1000 So set to bare minimum value 1.
-	echo 1 > /proc/sys/vm/watermark_scale_factor
-        echo 15000 > /proc/sys/vm/watermark_boost_factor
 #ifdef OPLUS_FEATURE_ZRAM_OPT
-# For vts test which has replace system.img
+	# For vts test which has replace system.img
 	ls -l /product | grep '\-\>'
 	if [ $? -eq 0 ]; then
 		oplus_configure_zram_parameters
@@ -251,170 +272,60 @@ function configure_memory_parameters() {
 			oplus_configure_zram_parameters
 		fi
 	fi
-	oplus_configure_tunning_swappiness
+	oplus_configure_tuning_swappiness
 #else
-	#configure_zram_parameters
-#endif
+	# configure_zram_parameters
+#endif /*OPLUS_FEATURE_ZRAM_OPT*/
 	configure_read_ahead_kb_values
-	echo 0 > /proc/sys/vm/page-cluster
+	echo 100 > /proc/sys/vm/swappiness
 
-	#Spawn 2 kswapd threads which can help in fast reclaiming of pages
-	echo 1 > /proc/sys/vm/kswapd_threads
+	# Disable periodic kcompactd wakeups. We do not use THP, so having many
+	# huge pages is not as necessary.
+	echo 0 > /proc/sys/vm/compaction_proactiveness
+
+	# With THP enabled, the kernel greatly increases min_free_kbytes over
+	# its default value. Disable THP to prevent resetting of min_free_kbytes
+	# value during online/offline pages.
+	if [ -f /sys/kernel/mm/transparent_hugepage/enabled ]; then
+		echo never > /sys/kernel/mm/transparent_hugepage/enabled
+	fi
+
+	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+	MemTotal=${MemTotalStr:16:8}
+	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
+
+	# Set the min_free_kbytes to standard kernel value
+	if [ $RamSizeGB -ge 8 ]; then
+		echo 11584 > /proc/sys/vm/min_free_kbytes
+	elif [ $RamSizeGB -ge 4 ]; then
+		echo 8192 > /proc/sys/vm/min_free_kbytes
+	elif [ $RamSizeGB -ge 2 ]; then
+		echo 5792 > /proc/sys/vm/min_free_kbytes
+	else
+		echo 4096 > /proc/sys/vm/min_free_kbytes
+	fi
+	echo 25 > /proc/sys/vm/watermark_scale_factor
+
+	verify_pasr_support
+
+	#Disable MGLRU
+	echo N > /sys/kernel/mm/lru_gen/enabled
 }
-
-# Core control parameters for silver
-echo 0 0 0 0 1 1 > /sys/devices/system/cpu/cpu0/core_ctl/not_preferred
-echo 4 > /sys/devices/system/cpu/cpu0/core_ctl/min_cpus
-echo 60 > /sys/devices/system/cpu/cpu0/core_ctl/busy_up_thres
-echo 40 > /sys/devices/system/cpu/cpu0/core_ctl/busy_down_thres
-echo 100 > /sys/devices/system/cpu/cpu0/core_ctl/offline_delay_ms
-echo 8 > /sys/devices/system/cpu/cpu0/core_ctl/task_thres
-
-# Enable Core control for Silver
-echo 1 > /sys/devices/system/cpu/cpu0/core_ctl/enable
-
-# Disable Core control on gold
-echo 0 > /sys/devices/system/cpu/cpu6/core_ctl/enable
-
-# Setting b.L scheduler parameters
-echo 65 > /proc/sys/kernel/sched_downmigrate
-echo 71 > /proc/sys/kernel/sched_upmigrate
-echo 85 > /proc/sys/kernel/sched_group_downmigrate
-echo 100 > /proc/sys/kernel/sched_group_upmigrate
-echo 1 > /proc/sys/kernel/sched_walt_rotate_big_tasks
-echo 0 > /proc/sys/kernel/sched_coloc_busy_hysteresis_enable_cpus
-echo 0 > /proc/sys/kernel/sched_busy_hysteresis_enable_cpus
-echo 5 > /proc/sys/kernel/sched_ravg_window_nr_ticks
-
-# disable unfiltering
-echo 20000000 > /proc/sys/kernel/sched_task_unfilter_period
-
-# cpuset parameters
-echo 0-5 > /dev/cpuset/background/cpus
-echo 0-5 > /dev/cpuset/system-background/cpus
-
-# Turn off scheduler boost at the end
-echo 0 > /proc/sys/kernel/sched_boost
-
-# configure governor settings for silver cluster
-echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
-echo 1190400 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_freq
-echo 576000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-
-# configure governor settings for gold cluster
-echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us
-echo 0 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us
-echo 1248000 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq
-echo 768000 > /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
-
-# Colocation V3 settings
-echo 680000 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq
-echo 0 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/rtg_boost_freq
-echo 80 > /proc/sys/kernel/sched_min_task_util_for_boost
-echo 65 > /proc/sys/kernel/sched_min_task_util_for_colocation
-
-# sched_load_boost as -6 is equivalent to target load as 85. It is per cpu tunable.
-echo -6 > /sys/devices/system/cpu/cpu6/sched_load_boost
-echo -6 > /sys/devices/system/cpu/cpu7/sched_load_boost
-echo 85 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_load
-
-# configure input boost settings
-echo "0:1190400" > /sys/devices/system/cpu/cpu_boost/input_boost_freq
-echo 120 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
-
-#ifdef OPLUS_FEATURE_POWER_CPUFREQ
-#window_policy:2=WINDOW_STATS_MAX_RECENT_AVG 3=WINDOW_STATS_AVG
-echo 2 > /dev/cpuctl/background/cpu.uclamp.window_policy
-echo 2 > /dev/cpuctl/foreground/cpu.uclamp.window_policy
-echo 2 > /dev/cpuctl/top-app/cpu.uclamp.window_policy
-echo 2 > /dev/cpuctl/cpu.uclamp.window_policy
-#echo "80 1708800:85" > /sys/devices/system/cpu/cpufreq/policy0/schedutil/target_loads
-#echo 19000 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/above_hispeed_delay
-#echo "80 1804800:90" > /sys/devices/system/cpu/cpufreq/policy6/schedutil/target_loads
-#echo 19000 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/above_hispeed_delay
-#endif
-
-# Enable bus-dcvs
-for device in /sys/devices/platform/soc
-do
-	for cpubw in $device/*cpu-cpu-ddr-bw/devfreq/*cpu-cpu-ddr-bw
-	do
-		cat $cpubw/available_frequencies | cut -d " " -f 1 > $cpubw/min_freq
-		echo "bw_hwmon" > $cpubw/governor
-		echo "1144 1720 2086 2929 3879 5931 6881 8137" > $cpubw/bw_hwmon/mbps_zones
-		echo 4 > $cpubw/bw_hwmon/sample_ms
-		echo 68 > $cpubw/bw_hwmon/io_percent
-		echo 20 > $cpubw/bw_hwmon/hist_memory
-		echo 0 > $cpubw/bw_hwmon/hyst_length
-		echo 80 > $cpubw/bw_hwmon/down_thres
-		echo 0 > $cpubw/bw_hwmon/guard_band_mbps
-		echo 250 > $cpubw/bw_hwmon/up_scale
-		echo 1600 > $cpubw/bw_hwmon/idle_mbps
-		echo 40 > $cpubw/polling_interval
-	done
-
-	# configure compute settings for silver latfloor
-	for latfloor in $device/*cpu0-cpu*latfloor/devfreq/*cpu0-cpu*latfloor
-	do
-		cat $latfloor/available_frequencies | cut -d " " -f 1 > $latfloor/min_freq
-		echo 8 > $latfloor/polling_interval
-	done
-
-	# configure compute settings for gold latfloor
-	for latfloor in $device/*cpu6-cpu*latfloor/devfreq/*cpu6-cpu*latfloor
-	do
-		cat $latfloor/available_frequencies | cut -d " " -f 1 > $latfloor/min_freq
-		echo 8 > $latfloor/polling_interval
-	done
-
-	# configure mem_latency settings for DDR scaling
-	for memlat in $device/*lat/devfreq/*lat
-	do
-		cat $memlat/available_frequencies | cut -d " " -f 1 > $memlat/min_freq
-		echo 8 > $memlat/polling_interval
-		echo 400 > $memlat/mem_latency/ratio_ceil
-	done
-
-	#Gold CPU6 L3 ratio ceil
-	for l3gold in $device/*cpu6-cpu-l3-lat/devfreq/*cpu6-cpu-l3-lat
-	do
-		echo 4000 > $l3gold/mem_latency/ratio_ceil
-		echo 25000 > $l3gold/mem_latency/wb_filter_ratio
-		echo 60 > $l3gold/mem_latency/wb_pct_thres
-	done
-
-	#Gold CPU7 L3 ratio ceil
-	for l3gold in $device/*cpu7-cpu-l3-lat/devfreq/*cpu7-cpu-l3-lat
-	do
-		echo 4000 > $l3gold/mem_latency/ratio_ceil
-		echo 25000 > $l3gold/mem_latency/wb_filter_ratio
-		echo 60 > $l3gold/mem_latency/wb_pct_thres
-	done
-
-done
-
-echo N > /sys/module/lpm_levels/parameters/sleep_disabled
 
 configure_memory_parameters
 
-setprop vendor.post_boot.parsed 1
-
-if [ -f /sys/devices/soc0/chip_family ]; then
-	chipfamily=`cat /sys/devices/soc0/chip_family`
+if [ -f /sys/devices/soc0/soc_id ]; then
+	platformid=`cat /sys/devices/soc0/soc_id`
 fi
 
-case "$chipfamily" in
-    "0x73")
-	/vendor/bin/sh /vendor/bin/init.kernel.post_boot-holi.sh
-	;;
-
-    "0x7c")
-	/vendor/bin/sh /vendor/bin/init.kernel.post_boot-blair.sh
-	;;
-     *)
-	echo "***WARNING***: Invalid chip family\n\t No postboot settings applied!!\n"
-	;;
+case "$platformid" in
+	"507"|"578")
+		/vendor/bin/sh /vendor/bin/init.kernel.post_boot-blair.sh
+		;;
+	"454"|"472")
+		/vendor/bin/sh /vendor/bin/init.kernel.post_boot-holi.sh
+		;;
+	*)
+		echo "***WARNING***: Invalid SoC ID\n\t No postboot settings applied!!\n"
+		;;
 esac
