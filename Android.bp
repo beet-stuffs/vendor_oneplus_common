@@ -11748,6 +11748,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libbinder_shim",
+                "libhidlbase_shim",
                 "libdiag",
                 "libbinder",
                 "libbinder_ndk",
@@ -19176,6 +19177,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/xtra-daemon",
             ],
             shared_libs: [
+                "libbinder_shim",
                 "libutils",
                 "libcutils",
                 "libcrypto",
