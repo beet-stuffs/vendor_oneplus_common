@@ -1352,33 +1352,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libc2d30_bltlib",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libc2d30_bltlib.so",
-            ],
-            shared_libs: [
-                "libgsl",
-                "libcutils",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libcdsp_default_listener",
     owner: "oneplus",
     strip: {
@@ -3965,6 +3938,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "android.hardware.graphics.composer3-V2-ndk_vendor",
+    stem: "android.hardware.graphics.composer3-V2-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/android.hardware.graphics.composer3-V2-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.graphics.common-V4-ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "com.qualcomm.qti.dpm.api@1.0_vendor",
     stem: "com.qualcomm.qti.dpm.api@1.0",
     owner: "oneplus",
@@ -5300,6 +5301,33 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libc2d30_bltlib",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libc2d30_bltlib.so",
+            ],
+            shared_libs: [
+                "libgsl",
+                "libcutils",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libcacertclient",
     owner: "oneplus",
     strip: {
@@ -5522,6 +5550,38 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcolor-default_vendor",
+    stem: "libcolor-default",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcolor-default.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug_vendor",
+                "libsdm-color",
+                "libbinder",
+                "libsdmutils_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libconfigdb",
     owner: "oneplus",
     strip: {
@@ -5648,7 +5708,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libtinyxml2_1",
                 "libc++",
                 "libc",
@@ -5689,6 +5749,63 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libdisplayconfig.qti_vendor",
+    stem: "libdisplayconfig.qti",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdisplayconfig.qti.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libhidlbase",
+                "libutils",
+                "vendor.display.config@2.0_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdisplaydebug_vendor",
+    stem: "libdisplaydebug",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdisplaydebug.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libdisplayqos",
     owner: "oneplus",
     strip: {
@@ -5700,7 +5817,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libdisplayqos.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libtinyxml2_1",
                 "libc++",
                 "libc",
@@ -5715,7 +5832,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdisplayskuutils",
+    name: "libdisplayskuutils_vendor",
+    stem: "libdisplayskuutils",
     owner: "oneplus",
     strip: {
         none: true,
@@ -5729,8 +5847,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
-                "libsdmutils",
+                "libdisplaydebug_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -5776,6 +5893,33 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libdpp_manager_vendor",
+    stem: "libdpp_manager",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdpp_manager.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libdpps",
     owner: "oneplus",
     strip: {
@@ -5789,13 +5933,13 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "libdisp-aba",
-                "libqdutils",
+                "libqdutils_vendor",
                 "libutils",
                 "liblog",
                 "libbinder",
                 "libdrm",
                 "libtinyxml2-v34",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libhidlbase",
                 "android.frameworks.sensorservice@1.0",
                 "libdmabufheap",
@@ -5859,6 +6003,36 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libQSEEComAPI",
                 "libtime_genoff",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmutils_vendor",
+    stem: "libdrmutils",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdrmutils.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdrm",
+                "libdisplaydebug_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -6120,6 +6294,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libhdr_stub_vendor",
+    stem: "libhdr_stub",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libhdr_stub.so",
+            ],
+            shared_libs: [
+                "libcdsprpc",
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libhdr_tm",
     owner: "oneplus",
     strip: {
@@ -6136,7 +6338,37 @@ cc_prebuilt_library_shared {
                 "libtinyxml2_1",
                 "libcutils",
                 "libutils",
-                "libdisplayskuutils",
+                "libdisplayskuutils_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libhistogram_vendor",
+    stem: "libhistogram",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libhistogram.so",
+            ],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -6161,7 +6393,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libintervmipc.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libqrtr",
                 "libc++",
                 "libc",
@@ -7111,7 +7343,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libion",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libvmmem",
                 "libc++",
                 "libc",
@@ -7570,7 +7802,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libdrm",
                 "libhidlbase",
-                "libdisplayconfig.qti",
+                "libdisplayconfig.qti_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -8010,7 +8242,7 @@ cc_prebuilt_library_shared {
                 "libgralloctypes",
                 "libgralloc.qti",
                 "libbinder_ndk",
-                "vendor.qti.hardware.display.config-V5-ndk",
+                "vendor.qti.hardware.display.config-V5-ndk_vendor",
                 "android.hardware.graphics.mapper@3.0",
                 "android.hardware.graphics.mapper@4.0",
                 "libnativewindow",
@@ -8147,7 +8379,7 @@ cc_prebuilt_library_shared {
                 "libmdmdetect",
                 "libperipheral_client",
                 "libqcrilNrLogger",
-                "libqdutils",
+                "libqdutils_vendor",
                 "libqcrilNrQtiMutex",
                 "libprotobuf-cpp-full-21.7",
                 "libvndksupport",
@@ -8619,6 +8851,69 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libqdcm-algo_vendor",
+    stem: "libqdcm-algo",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqdcm-algo.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug_vendor",
+                "libsdm-color",
+                "libbinder",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqdcm-json-mode-parser_vendor",
+    stem: "libqdcm-json-mode-parser",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqdcm-json-mode-parser.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug_vendor",
+                "libsdm-color",
+                "libbinder",
+                "libjsoncpp",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libqdcm-mode-parser",
     owner: "oneplus",
     strip: {
@@ -8633,10 +8928,44 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libsdm-color",
                 "libbinder",
                 "libtinyxml2_1",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqdutils_vendor",
+    stem: "libqdutils",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqdutils.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libbinder",
+                "libqservice_vendor",
+                "libgralloctypes",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.mapper@4.0",
+                "libhidlbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -8715,9 +9044,9 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libqrtr",
-                "libsdmutils",
+                "libsdmutils_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -8742,6 +9071,35 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libqseed3.so",
             ],
             shared_libs: [
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqservice_vendor",
+    stem: "libqservice",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqservice.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libbinder",
                 "libc++",
                 "libc",
                 "libm",
@@ -8878,7 +9236,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/librcmask.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9054,6 +9412,37 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsdedrm_vendor",
+    stem: "libsdedrm",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdedrm.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdrm",
+                "libdrmutils_vendor",
+                "libdisplaydebug_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libsdm-color",
     owner: "oneplus",
     strip: {
@@ -9069,9 +9458,9 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libbinder",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libtinyxml2_1",
-                "libsdmutils",
+                "libsdmutils_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9097,7 +9486,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "liblog",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9122,8 +9511,8 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libsdm-disp-vndapis.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
-                "libqservice",
+                "libdisplaydebug_vendor",
+                "libqservice_vendor",
                 "libbinder",
                 "libcutils",
                 "libutils",
@@ -9141,7 +9530,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqdcm-algo",
+    name: "libsdmcore_vendor",
+    stem: "libsdmcore",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9149,15 +9539,18 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/libqdcm-algo.so",
+                "proprietary/vendor/lib64/libsdmcore.so",
             ],
             shared_libs: [
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
-                "libsdm-color",
-                "libbinder",
+                "libdisplaydebug_vendor",
+                "libsdmutils_vendor",
+                "libdrm",
+                "libdrmutils_vendor",
+                "libsdedrm_vendor",
+                "libsdmdal_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9171,7 +9564,41 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdmextension",
+    name: "libsdmdal_vendor",
+    stem: "libsdmdal",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmdal.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug_vendor",
+                "libsdmutils_vendor",
+                "libdrm",
+                "libdrmutils_vendor",
+                "libsdedrm_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmextension_vendor",
+    stem: "libsdmextension",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9182,17 +9609,17 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libsdmextension.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
-                "libsdmutils",
+                "libdisplaydebug_vendor",
+                "libsdmutils_vendor",
                 "libdisplayqos",
                 "libsdm-color",
-                "libdisplayskuutils",
+                "libdisplayskuutils_vendor",
                 "libtinyxml2_1",
                 "libtestutils",
                 "libcrypto",
                 "libssl",
-                "libsdmdal",
-                "libsdedrm",
+                "libsdmdal_vendor",
+                "libsdedrm_vendor",
                 "libutils",
                 "libmemutils",
                 "libvmfilexfer",
@@ -9202,13 +9629,38 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libhidltransport",
                 "libcutils",
-                "libminksocket_vendor",
                 "android.hardware.thermal@1.0",
                 "android.hardware.thermal@2.0",
                 "libqrtr",
-                "android.hardware.thermal-V1-ndk",
-                "libbinder",
-                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmutils_vendor",
+    stem: "libsdmutils",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmutils.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9317,11 +9769,11 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libsdm-color",
                 "libbinder",
                 "libtinyxml2-v34",
-                "libsdmutils",
+                "libsdmutils_vendor",
                 "libdrm",
                 "libdigital-dimming",
                 "libc++",
@@ -9351,10 +9803,10 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libutils",
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libsdm-color",
                 "libbinder",
-                "libsdmutils",
+                "libsdmutils_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -9978,7 +10430,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libvmfilexfer.so",
             ],
             shared_libs: [
-                "libdisplaydebug",
+                "libdisplaydebug_vendor",
                 "libqrtr",
                 "libmemutils",
                 "libc++",
@@ -10036,8 +10488,8 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libminijail",
                 "libavservices_minijail",
-                "vendor.display.config@2.0",
-                "libdisplayconfig.qti",
+                "vendor.display.config@2.0_vendor",
+                "libdisplayconfig.qti_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -10160,7 +10612,7 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libbinder_ndk",
-                "vendor.qti.hardware.display.config-V5-ndk",
+                "vendor.qti.hardware.display.config-V5-ndk_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -11709,6 +12161,667 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.0_vendor",
+    stem: "vendor.display.color@1.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.1_vendor",
+    stem: "vendor.display.color@1.1",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.1.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.2_vendor",
+    stem: "vendor.display.color@1.2",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.2.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0_vendor",
+                "vendor.display.color@1.1_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.3_vendor",
+    stem: "vendor.display.color@1.3",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.3.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0_vendor",
+                "vendor.display.color@1.1_vendor",
+                "vendor.display.color@1.2_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.4_vendor",
+    stem: "vendor.display.color@1.4",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.4.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0_vendor",
+                "vendor.display.color@1.1_vendor",
+                "vendor.display.color@1.2_vendor",
+                "vendor.display.color@1.3_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.5_vendor",
+    stem: "vendor.display.color@1.5",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.5.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0_vendor",
+                "vendor.display.color@1.1_vendor",
+                "vendor.display.color@1.2_vendor",
+                "vendor.display.color@1.3_vendor",
+                "vendor.display.color@1.4_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.0_vendor",
+    stem: "vendor.display.config@1.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.1_vendor",
+    stem: "vendor.display.config@1.1",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.1.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.10_vendor",
+    stem: "vendor.display.config@1.10",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.10.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "vendor.display.config@1.6_vendor",
+                "vendor.display.config@1.7_vendor",
+                "vendor.display.config@1.8_vendor",
+                "vendor.display.config@1.9_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.11_vendor",
+    stem: "vendor.display.config@1.11",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.11.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.10_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "vendor.display.config@1.6_vendor",
+                "vendor.display.config@1.7_vendor",
+                "vendor.display.config@1.8_vendor",
+                "vendor.display.config@1.9_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.2_vendor",
+    stem: "vendor.display.config@1.2",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.2.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.3_vendor",
+    stem: "vendor.display.config@1.3",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.3.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.4_vendor",
+    stem: "vendor.display.config@1.4",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.4.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.5_vendor",
+    stem: "vendor.display.config@1.5",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.5.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.6_vendor",
+    stem: "vendor.display.config@1.6",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.6.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.7_vendor",
+    stem: "vendor.display.config@1.7",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.7.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "vendor.display.config@1.6_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.8_vendor",
+    stem: "vendor.display.config@1.8",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.8.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "vendor.display.config@1.6_vendor",
+                "vendor.display.config@1.7_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@1.9_vendor",
+    stem: "vendor.display.config@1.9",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@1.9.so",
+            ],
+            shared_libs: [
+                "vendor.display.config@1.0_vendor",
+                "vendor.display.config@1.1_vendor",
+                "vendor.display.config@1.2_vendor",
+                "vendor.display.config@1.3_vendor",
+                "vendor.display.config@1.4_vendor",
+                "vendor.display.config@1.5_vendor",
+                "vendor.display.config@1.6_vendor",
+                "vendor.display.config@1.7_vendor",
+                "vendor.display.config@1.8_vendor",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.config@2.0_vendor",
+    stem: "vendor.display.config@2.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.config@2.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.postproc@1.0_vendor",
+    stem: "vendor.display.postproc@1.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.postproc@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.libdpmctmgr",
     owner: "oneplus",
     strip: {
@@ -11782,8 +12895,8 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.libdpmframework.so",
             ],
             shared_libs: [
-                "libbinder_shim",
                 "libhidlbase_shim",
+                "libbinder_shim",
                 "libdiag",
                 "libbinder",
                 "libbinder_ndk",
@@ -12721,6 +13834,449 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/vendor.qti.hardware.data.qmiaidlservice-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.color-V1-ndk_vendor",
+    stem: "vendor.qti.hardware.display.color-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.color-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.composer3-V1-ndk_vendor",
+    stem: "vendor.qti.hardware.display.composer3-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.graphics.composer3-V2-ndk_vendor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.composer@1.0_vendor",
+    stem: "vendor.qti.hardware.display.composer@1.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.composer@1.0.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.graphics.common@1.1",
+                "android.hardware.graphics.composer@2.1",
+                "android.hardware.graphics.composer@2.2",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.composer@2.0_vendor",
+    stem: "vendor.qti.hardware.display.composer@2.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.composer@2.0.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.graphics.common@1.1",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.composer@2.1",
+                "android.hardware.graphics.composer@2.2",
+                "android.hardware.graphics.composer@2.3",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V1-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V10-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V10-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V10-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V2-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V2-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V2-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V3-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V3-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V3-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V4-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V4-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V4-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V5-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V5-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V5-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V6-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V6-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V6-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V7-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V7-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V7-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V8-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V8-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V8-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.config-V9-ndk_vendor",
+    stem: "vendor.qti.hardware.display.config-V9-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.config-V9-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.demura-V1-ndk_vendor",
+    stem: "vendor.qti.hardware.display.demura-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.demura-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.postproc-V1-ndk_vendor",
+    stem: "vendor.qti.hardware.display.postproc-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.display.postproc-V1-ndk.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -16382,7 +17938,7 @@ cc_prebuilt_library_shared {
                 "libminkdescriptor",
                 "libcutils",
                 "libtrustedapploader",
-                "libdisplayconfig.qti",
+                "libdisplayconfig.qti_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -16460,7 +18016,7 @@ cc_prebuilt_library_shared {
                 "libbinder_ndk",
                 "libdiag",
                 "libvasapi",
-                "libqdutils",
+                "libqdutils_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -16496,7 +18052,7 @@ cc_prebuilt_library_shared {
                 "libdiag",
                 "libcrypto",
                 "libssl",
-                "libqdutils",
+                "libqdutils_vendor",
                 "libradioapis",
                 "libc++",
                 "libc",
@@ -17312,6 +18868,15 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
+    name: "vendor.qti.hardware.display.composer-service.xml",
+    owner: "oneplus",
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
     name: "vendor.qti.hardware.embmssl.xml",
     owner: "oneplus",
     src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.embmssl.xml",
@@ -17732,7 +19297,7 @@ cc_prebuilt_binary {
                 "libminkdescriptor",
                 "libbinder",
                 "libdrm",
-                "libqdutils",
+                "libqdutils_vendor",
                 "libdmabufheap",
                 "libQSEEComAPI",
                 "libc++",
@@ -17971,6 +19536,70 @@ cc_prebuilt_binary {
                 "libhidlbase",
                 "libxml2",
                 "vendor.qti.hardware.capabilityconfigstore@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.display.composer-service_vendor",
+    stem: "vendor.qti.hardware.display.composer-service",
+    owner: "oneplus",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.qti.hardware.display.composer-service",
+            ],
+            shared_libs: [
+                "libbinder",
+                "libhardware",
+                "libhistogram_vendor",
+                "libutils",
+                "libcutils",
+                "libsync",
+                "libhidlbase",
+                "liblog",
+                "libfmq",
+                "libhardware_legacy",
+                "libsdmcore_vendor",
+                "libsdmdal_vendor",
+                "libqservice_vendor",
+                "libdisplaydebug_vendor",
+                "libsdmutils_vendor",
+                "libui",
+                "libgpu_tonemapper",
+                "libEGL",
+                "libGLESv2",
+                "libGLESv3",
+                "android.hardware.graphics.mapper@4.0",
+                "vendor.qti.hardware.display.mapper@4.0",
+                "android.hardware.graphics.composer3-V2-ndk_vendor",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "libgralloc.qti",
+                "libgralloctypes",
+                "libdisplayconfig.qti_vendor",
+                "libdrm",
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "vendor.qti.hardware.display.config-V7-ndk_vendor",
+                "vendor.qti.hardware.display.composer3-V1-ndk_vendor",
+                "vendor.qti.hardware.display.demura-V1-ndk_vendor",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "vendor.qti.hardware.display.mapperextensions@1.2",
+                "vendor.qti.hardware.display.mapperextensions@1.3",
+                "libgrallocutils",
+                "libtinyxml2-v34",
                 "libc++",
                 "libc",
                 "libm",
