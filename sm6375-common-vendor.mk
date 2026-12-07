@@ -997,6 +997,7 @@ PRODUCT_PACKAGES += \
     ImsRtpService-aidl.xml \
     android.hardware.gnss-aidl-service-qti.xml \
     android.hardware.radio.config.xml \
+    android.hardware.secure_element.xml \
     c2_manifest_vendor.xml \
     datafactoryservice-saidl.xml \
     deviceinfo-saidl.xml \
