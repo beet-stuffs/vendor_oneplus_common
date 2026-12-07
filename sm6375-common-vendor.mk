@@ -551,18 +551,18 @@ PRODUCT_PACKAGES += \
     libcneapiclient \
     libcneoplookup \
     libcneqmiutils \
-    libcolor-default_vendor \
+    libcolor-default \
     libconfigdb \
     libcpion \
     libcvpcpuRev_skel \
     libdataitems \
     libdigital-dimming \
     libdisp-aba \
-    libdisplayconfig.qti_vendor \
+    libdisplayconfig.qti \
     libdisplayqos \
-    libdisplayskuutils_vendor \
+    libdisplayskuutils \
     libdpmqmihal \
-    libdpp_manager_vendor \
+    libdpp_manager \
     libdpps \
     libdrmfs \
     libdrmtime \
@@ -574,9 +574,9 @@ PRODUCT_PACKAGES += \
     libgnss \
     libgnsspps \
     libgps.utils \
-    libhdr_stub_vendor \
+    libhdr_stub \
     libhdr_tm \
-    libhistogram_vendor \
+    libhistogram \
     libintervmipc \
     libizat_client_api \
     libizat_core \
@@ -655,10 +655,10 @@ PRODUCT_PACKAGES += \
     libqcrildataaidl \
     libqcrildatactl \
     libqcrildataqos \
-    libqdcm-algo_vendor \
-    libqdcm-json-mode-parser_vendor \
+    libqdcm-algo \
+    libqdcm-json-mode-parser \
     libqdcm-mode-parser \
-    libqdutils_vendor \
+    libqdutils \
     libqisl \
     libqrtr \
     libqrtrclient \
@@ -674,14 +674,14 @@ PRODUCT_PACKAGES += \
     libril-qc-radioconfig \
     librilqmimiscservices \
     librpmb \
-    libsdedrm_vendor \
+    libsdedrm \
     libsdm-color \
     libsdm-colormgr-algo \
     libsdm-disp-vndapis \
-    libsdmcore_vendor \
-    libsdmdal_vendor \
-    libsdmextension_vendor \
-    libsdmutils_vendor \
+    libsdmcore \
+    libsdmdal \
+    libsdmextension \
+    libsdmutils \
     libsensorcal \
     libsensorslog \
     libshsc \
@@ -799,7 +799,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.data.lce@1.0 \
     vendor.qti.hardware.data.lceaidlservice-V1-ndk \
     vendor.qti.hardware.data.qmiaidlservice-V1-ndk \
-    vendor.qti.hardware.display.composer3-V1-ndk_vendor \
+    vendor.qti.hardware.display.composer3-V1-ndk \
     vendor.qti.hardware.dpmaidlservice-V1-ndk_vendor \
     vendor.qti.hardware.dpmservice@1.0_vendor \
     vendor.qti.hardware.dpmservice@1.1 \
@@ -1029,7 +1029,7 @@ PRODUCT_PACKAGES += \
     qcrilNrd \
     vendor.qti.hardware.alarm@1.0-service \
     vendor.qti.hardware.capabilityconfigstore@1.0-service \
-    vendor.qti.hardware.display.composer-service_vendor \
+    vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.qseecom@1.0-service \
     vendor.qti.hardware.qteeconnector@1.0-service \
     vendor.qti.hardware.sensorscalibrate@1.0-service \

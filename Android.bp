@@ -5522,8 +5522,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libcolor-default_vendor",
-    stem: "libcolor-default",
+    name: "libcolor-default",
     owner: "oneplus",
     strip: {
         none: true,
@@ -5540,7 +5539,7 @@ cc_prebuilt_library_shared {
                 "libdisplaydebug",
                 "libsdm-color",
                 "libbinder",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -5721,8 +5720,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdisplayconfig.qti_vendor",
-    stem: "libdisplayconfig.qti",
+    name: "libdisplayconfig.qti",
     owner: "oneplus",
     strip: {
         none: true,
@@ -5776,8 +5774,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdisplayskuutils_vendor",
-    stem: "libdisplayskuutils",
+    name: "libdisplayskuutils",
     owner: "oneplus",
     strip: {
         none: true,
@@ -5837,8 +5834,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdpp_manager_vendor",
-    stem: "libdpp_manager",
+    name: "libdpp_manager",
     owner: "oneplus",
     strip: {
         none: true,
@@ -5877,7 +5873,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "libdisp-aba",
-                "libqdutils_vendor",
+                "libqdutils",
                 "libutils",
                 "liblog",
                 "libbinder",
@@ -6208,8 +6204,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libhdr_stub_vendor",
-    stem: "libhdr_stub",
+    name: "libhdr_stub",
     owner: "oneplus",
     strip: {
         none: true,
@@ -6252,7 +6247,7 @@ cc_prebuilt_library_shared {
                 "libtinyxml2_1",
                 "libcutils",
                 "libutils",
-                "libdisplayskuutils_vendor",
+                "libdisplayskuutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -6266,8 +6261,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libhistogram_vendor",
-    stem: "libhistogram",
+    name: "libhistogram",
     owner: "oneplus",
     strip: {
         none: true,
@@ -7716,7 +7710,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libdrm",
                 "libhidlbase",
-                "libdisplayconfig.qti_vendor",
+                "libdisplayconfig.qti",
                 "libc++",
                 "libc",
                 "libm",
@@ -8293,7 +8287,7 @@ cc_prebuilt_library_shared {
                 "libmdmdetect",
                 "libperipheral_client",
                 "libqcrilNrLogger",
-                "libqdutils_vendor",
+                "libqdutils",
                 "libqcrilNrQtiMutex",
                 "libprotobuf-cpp-full-21.7",
                 "libvndksupport",
@@ -8765,8 +8759,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqdcm-algo_vendor",
-    stem: "libqdcm-algo",
+    name: "libqdcm-algo",
     owner: "oneplus",
     strip: {
         none: true,
@@ -8796,8 +8789,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqdcm-json-mode-parser_vendor",
-    stem: "libqdcm-json-mode-parser",
+    name: "libqdcm-json-mode-parser",
     owner: "oneplus",
     strip: {
         none: true,
@@ -8859,8 +8851,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqdutils_vendor",
-    stem: "libqdutils",
+    name: "libqdutils",
     owner: "oneplus",
     strip: {
         none: true,
@@ -8960,7 +8951,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libdisplaydebug",
                 "libqrtr",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -9297,8 +9288,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdedrm_vendor",
-    stem: "libsdedrm",
+    name: "libsdedrm",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9345,7 +9335,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libdisplaydebug",
                 "libtinyxml2_1",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -9415,8 +9405,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdmcore_vendor",
-    stem: "libsdmcore",
+    name: "libsdmcore",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9431,11 +9420,11 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libutils",
                 "libdisplaydebug",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libdrm",
                 "libdrmutils",
-                "libsdedrm_vendor",
-                "libsdmdal_vendor",
+                "libsdedrm",
+                "libsdmdal",
                 "libc++",
                 "libc",
                 "libm",
@@ -9449,8 +9438,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdmdal_vendor",
-    stem: "libsdmdal",
+    name: "libsdmdal",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9465,10 +9453,10 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libutils",
                 "libdisplaydebug",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libdrm",
                 "libdrmutils",
-                "libsdedrm_vendor",
+                "libsdedrm",
                 "libc++",
                 "libc",
                 "libm",
@@ -9482,8 +9470,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdmextension_vendor",
-    stem: "libsdmextension",
+    name: "libsdmextension",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9495,16 +9482,16 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libdisplaydebug",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libdisplayqos",
                 "libsdm-color",
-                "libdisplayskuutils_vendor",
+                "libdisplayskuutils",
                 "libtinyxml2_1",
                 "libtestutils",
                 "libcrypto",
                 "libssl",
-                "libsdmdal_vendor",
-                "libsdedrm_vendor",
+                "libsdmdal",
+                "libsdedrm",
                 "libutils",
                 "libmemutils",
                 "libvmfilexfer",
@@ -9530,8 +9517,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libsdmutils_vendor",
-    stem: "libsdmutils",
+    name: "libsdmutils",
     owner: "oneplus",
     strip: {
         none: true,
@@ -9658,7 +9644,7 @@ cc_prebuilt_library_shared {
                 "libsdm-color",
                 "libbinder",
                 "libtinyxml2-v34",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libdrm",
                 "libdigital-dimming",
                 "libc++",
@@ -9691,7 +9677,7 @@ cc_prebuilt_library_shared {
                 "libdisplaydebug",
                 "libsdm-color",
                 "libbinder",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -10374,7 +10360,7 @@ cc_prebuilt_library_shared {
                 "libminijail",
                 "libavservices_minijail",
                 "vendor.display.config@2.0",
-                "libdisplayconfig.qti_vendor",
+                "libdisplayconfig.qti",
                 "libc++",
                 "libc",
                 "libm",
@@ -13074,8 +13060,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.display.composer3-V1-ndk_vendor",
-    stem: "vendor.qti.hardware.display.composer3-V1-ndk",
+    name: "vendor.qti.hardware.display.composer3-V1-ndk",
     owner: "oneplus",
     strip: {
         none: true,
@@ -16746,7 +16731,7 @@ cc_prebuilt_library_shared {
                 "libminkdescriptor",
                 "libcutils",
                 "libtrustedapploader",
-                "libdisplayconfig.qti_vendor",
+                "libdisplayconfig.qti",
                 "libc++",
                 "libc",
                 "libm",
@@ -16824,7 +16809,7 @@ cc_prebuilt_library_shared {
                 "libbinder_ndk",
                 "libdiag",
                 "libvasapi",
-                "libqdutils_vendor",
+                "libqdutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -16860,7 +16845,7 @@ cc_prebuilt_library_shared {
                 "libdiag",
                 "libcrypto",
                 "libssl",
-                "libqdutils_vendor",
+                "libqdutils",
                 "libradioapis",
                 "libc++",
                 "libc",
@@ -18105,7 +18090,7 @@ cc_prebuilt_binary {
                 "libminkdescriptor",
                 "libbinder",
                 "libdrm",
-                "libqdutils_vendor",
+                "libqdutils",
                 "libdmabufheap",
                 "libQSEEComAPI",
                 "libc++",
@@ -18361,8 +18346,7 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.qti.hardware.display.composer-service_vendor",
-    stem: "vendor.qti.hardware.display.composer-service",
+    name: "vendor.qti.hardware.display.composer-service",
     owner: "oneplus",
     target: {
         android_arm64: {
@@ -18372,7 +18356,7 @@ cc_prebuilt_binary {
             shared_libs: [
                 "libbinder",
                 "libhardware",
-                "libhistogram_vendor",
+                "libhistogram",
                 "libutils",
                 "libcutils",
                 "libsync",
@@ -18380,11 +18364,11 @@ cc_prebuilt_binary {
                 "liblog",
                 "libfmq",
                 "libhardware_legacy",
-                "libsdmcore_vendor",
-                "libsdmdal_vendor",
+                "libsdmcore",
+                "libsdmdal",
                 "libqservice",
                 "libdisplaydebug",
-                "libsdmutils_vendor",
+                "libsdmutils",
                 "libui",
                 "libgpu_tonemapper",
                 "libEGL",
@@ -18396,12 +18380,12 @@ cc_prebuilt_binary {
                 "android.hardware.graphics.allocator-V2-ndk",
                 "libgralloc.qti",
                 "libgralloctypes",
-                "libdisplayconfig.qti_vendor",
+                "libdisplayconfig.qti",
                 "libdrm",
                 "libbinder_ndk",
                 "android.hardware.common-V2-ndk",
                 "vendor.qti.hardware.display.config-V7-ndk",
-                "vendor.qti.hardware.display.composer3-V1-ndk_vendor",
+                "vendor.qti.hardware.display.composer3-V1-ndk",
                 "vendor.qti.hardware.display.demura-V1-ndk",
                 "vendor.qti.hardware.display.mapperextensions@1.1",
                 "vendor.qti.hardware.display.mapperextensions@1.2",
